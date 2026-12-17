@@ -41,4 +41,15 @@ addEventListener('pointerup',function(){dr=0;orb.style.cursor='grab'});
 addEventListener('pointermove',function(e){if(dr){ay+=(e.clientX-lx)*.012;ax-=(e.clientY-ly)*.012;lx=e.clientX;ly=e.clientY;if(rm)draw()}})}
 if(!rm&&matchMedia('(pointer:fine)').matches){var g=document.createElement('div');g.className='glow';document.body.appendChild(g);addEventListener('mousemove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'})}
 if(!rm)addEventListener('click',function(e){if(e.target.closest('a,button,input,textarea'))return;for(var i=0;i<8;i++){var p=document.createElement('span'),a=i/8*6.283;p.className='sp';p.textContent='✦';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';p.style.setProperty('--dx',Math.cos(a)*50+'px');p.style.setProperty('--dy',Math.sin(a)*50+'px');document.body.appendChild(p);setTimeout(function(q){q.remove()},800,p)}});
+
+var tabs=document.querySelectorAll('.tab');
+if(tabs.length){var panels=document.querySelectorAll('.panel');
+function show(id,push){tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.t===id)});panels.forEach(function(p){p.hidden=p.id!==id});if(push)history.replaceState(null,'','#'+id)}
+tabs.forEach(function(t){t.onclick=function(){show(t.dataset.t,1)}});
+document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){show(b.dataset.next,1);document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'})}});
+var h=location.hash.slice(1),hp=h&&document.getElementById(h);show(hp&&hp.classList.contains('panel')?h:'prosnap');
+document.querySelectorAll('.thumbs button').forEach(function(b){b.onclick=function(){var v=b.closest('.viewer'),m=v.querySelector('.main img');m.src=b.dataset.src;m.alt=b.dataset.alt;v.querySelector('.bar span').textContent=b.dataset.label;v.querySelectorAll('.thumbs button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+if(!rm)document.querySelectorAll('.viewer .main').forEach(function(m){m.addEventListener('pointermove',function(e){var r=m.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;m.style.transform='rotateY('+x*8+'deg) rotateX('+-y*8+'deg)'});m.addEventListener('pointerleave',function(){m.style.transform=''})});
+var hi=document.getElementById('hmInfo');
+document.querySelectorAll('.hm .c').forEach(function(c){['mouseenter','focus','click'].forEach(function(ev){c.addEventListener(ev,function(){hi.textContent=c.dataset.t})})})}
 })();
