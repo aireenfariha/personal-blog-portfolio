@@ -4,7 +4,7 @@ var bar=document.getElementById('bar');
 addEventListener('scroll',function(){bar.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'});
 var b=document.querySelector('.menu'),l=document.getElementById('nl');
 b.onclick=function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};
-var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.2});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.05});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 document.querySelectorAll('[data-count]').forEach(function(el){var t=+el.dataset.count,d=el.dataset.dec|0,s=el.dataset.suf||'',started=0;
 new IntersectionObserver(function(e,o){if(e[0].isIntersecting&&!started){started=1;var n=0,i=setInterval(function(){n+=t/50;if(n>=t){n=t;clearInterval(i)}el.textContent=n.toFixed(d)+s},30)}}).observe(el)});
@@ -25,4 +25,7 @@ if(cv&&!rm){var c=cv.getContext('2d'),P=[],W,H;function rs(){W=cv.width=cv.offse
 for(var i=0;i<55;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5});
 (function draw(){c.clearRect(0,0,W,H);P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;c.fillStyle='#2dd4bf';c.beginPath();c.arc(p.x,p.y,1.8,0,7);c.fill();
 for(var j=i+1;j<P.length;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){c.strokeStyle='rgba(45,212,191,'+(1-d/120)*.35+')';c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke()}}});requestAnimationFrame(draw)})()}
+var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('[data-zoom] img').forEach(function(im){im.addEventListener('click',function(){lb.firstChild.src=im.src;lb.firstChild.alt=im.alt;lb.classList.add('on')})});
+lb.onclick=function(){lb.classList.remove('on')};addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 })();
