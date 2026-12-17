@@ -1,4 +1,4 @@
-(function(){
+(function(){document.documentElement.classList.add("ready");
 var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var bar=document.getElementById('bar');
 addEventListener('scroll',function(){bar.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'});
