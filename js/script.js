@@ -15,7 +15,7 @@ document.querySelectorAll('.card[data-cat]').forEach(function(c){c.hidden=btn.da
 var form=document.getElementById('cf');
 if(form)form.onsubmit=function(e){e.preventDefault();var d=new FormData(form);location.href='mailto:aireenfariha16@gmail.com?subject='+encodeURIComponent(d.get('subject')||'Hello from your portfolio')+'&body='+encodeURIComponent(d.get('message')+'\n\n— '+d.get('name')+' ('+d.get('email')+')')};
 var t=document.getElementById('type');
-if(t){var w=['Software Developer','Joget DX Builder','AI & Deep Learning Enthusiast','Dashboard & Automation Specialist'],wi=0,ci=0,del=0;
+if(t){var w=['Front-End Developer','UI/UX Designer','Software Developer','Data Analyst'],wi=0,ci=0,del=0;
 if(rm){t.textContent=w[0]}else(function tick(){var s=w[wi];ci+=del?-1:1;t.textContent=s.slice(0,ci);var ms=del?35:70;
 if(!del&&ci===s.length){del=1;ms=1500}else if(del&&ci===0){del=0;wi=(wi+1)%w.length;ms=300}setTimeout(tick,ms)})()}
 var ph=document.querySelector('.photo');
@@ -28,4 +28,17 @@ for(var j=i+1;j<P.length;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120)
 var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
 document.querySelectorAll('[data-zoom] img').forEach(function(im){im.addEventListener('click',function(){lb.firstChild.src=im.src;lb.firstChild.alt=im.alt;lb.classList.add('on')})});
 lb.onclick=function(){lb.classList.remove('on')};addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+
+document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('on')});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('on')}})});
+var orb=document.getElementById('orb');
+if(orb){var ws=['Joget DX','Python','JavaScript','HTML5','CSS3','Tailwind','jQuery','PHP','Java','SQL','Deep Learning','TensorFlow','Flask','MySQL','BI','ETL','Excel','Apps Script','GitHub','Canva','UI/UX','Jupyter','Android Studio'],E=[],n=ws.length,ax=0,ay=0,vx=.003,vy=.006,dr=0,lx=0,ly=0,R=0;
+ws.forEach(function(w,i){var s=document.createElement('span');s.textContent=w;orb.appendChild(s);var k=Math.acos(1-2*(i+.5)/n),t=Math.PI*(1+Math.sqrt(5))*(i+.5);E.push({s:s,x:Math.sin(k)*Math.cos(t),y:Math.sin(k)*Math.sin(t),z:Math.cos(k)})});
+function draw(){R=orb.offsetWidth*.38;var cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);E.forEach(function(e){var y1=e.y*cx-e.z*sx,z1=e.y*sx+e.z*cx,x2=e.x*cy+z1*sy,z2=-e.x*sy+z1*cy;e.s.style.transform='translate(-50%,-50%) translate('+(x2*R).toFixed(1)+'px,'+(y1*R).toFixed(1)+'px) scale('+((z2+2)/3).toFixed(2)+')';e.s.style.opacity=(.25+.75*(z2+1)/2).toFixed(2);e.s.style.zIndex=Math.round(z2*10)+10})}
+draw();
+if(!rm){(function loop(){if(!dr){ay+=vy;ax+=vx}draw();requestAnimationFrame(loop)})()}
+orb.addEventListener('pointerdown',function(e){dr=1;lx=e.clientX;ly=e.clientY;orb.style.cursor='grabbing'});
+addEventListener('pointerup',function(){dr=0;orb.style.cursor='grab'});
+addEventListener('pointermove',function(e){if(dr){ay+=(e.clientX-lx)*.012;ax-=(e.clientY-ly)*.012;lx=e.clientX;ly=e.clientY;if(rm)draw()}})}
+if(!rm&&matchMedia('(pointer:fine)').matches){var g=document.createElement('div');g.className='glow';document.body.appendChild(g);addEventListener('mousemove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'})}
+if(!rm)addEventListener('click',function(e){if(e.target.closest('a,button,input,textarea'))return;for(var i=0;i<8;i++){var p=document.createElement('span'),a=i/8*6.283;p.className='sp';p.textContent='✦';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';p.style.setProperty('--dx',Math.cos(a)*50+'px');p.style.setProperty('--dy',Math.sin(a)*50+'px');document.body.appendChild(p);setTimeout(function(q){q.remove()},800,p)}});
 })();
