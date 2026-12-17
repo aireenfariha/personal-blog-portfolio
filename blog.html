@@ -1,77 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog | Aireen Fariha</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-
-<header>
-    <h1>Aireen Fariha</h1>
-
-    <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="blog.html" aria-current="page">Blog</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-
-    <button id="darkModeBtn" type="button">Dark mode</button>
-</header>
-
-<section class="hero no-photo">
-    <h2>Blog</h2>
-
-    <p class="hero-desc">
-        Sharing my journey learning web development, coding tips, and projects.
-    </p>
-</section>
-
-<main class="blog-list">
-
-    <article class="blog-card">
-        <h3>Learning HTML &amp; CSS</h3>
-        <p class="date">Published: 1 June 2026 &nbsp;|&nbsp; Category: Web Development</p>
-        <p>
-            I started learning how to build responsive websites using HTML and CSS.
-            I focused on layouts, styling, and making pages user-friendly.
-        </p>
-    </article>
-
-    <article class="blog-card">
-        <h3>JavaScript Basics</h3>
-        <p class="date">Published: 5 June 2026 &nbsp;|&nbsp; Category: Web Development</p>
-        <p>
-            Learning how to make websites interactive using JavaScript.
-            I explored DOM manipulation, events, and simple animations.
-        </p>
-    </article>
-
-    <article class="blog-card">
-        <h3>My First Portfolio Project</h3>
-        <p class="date">Published: 8 June 2026 &nbsp;|&nbsp; Category: Portfolio</p>
-        <p>
-            I built my first personal portfolio website to showcase my projects,
-            skills, and learning journey. I used HTML, CSS, and a bit of JavaScript
-            for the dark mode toggle.
-        </p>
-    </article>
-
-</main>
-
-<footer>
-    &copy; 2026 Aireen Fariha | FIK Project
-</footer>
-
-<script>
-const btn = document.getElementById("darkModeBtn");
-btn.onclick = () => {
-    const dark = document.body.classList.toggle("dark-mode");
-    btn.textContent = dark ? "Light mode" : "Dark mode";
-};
-</script>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects | Aireen Fariha</title><meta name="description" content="Aireen Fariha: Computer Science (Software Development) student, Joget DX developer and AI enthusiast in Johor."><link rel="stylesheet" href="css/style.css"></head><body><header class="nav" id="nav"></header><main>
+<div class="wrap"><section><h1 style="font-size:clamp(2rem,5vw,3.2rem)">Projects</h1><p style="margin:1rem 0 2rem">Internship systems I shipped, plus academic work from UniSZA.</p>
+<div class="filters" role="group" aria-label="Filter projects"><button data-f="all" aria-pressed="true">All</button><button data-f="intern" aria-pressed="false">Internship</button><button data-f="ai" aria-pressed="false">AI and data</button><button data-f="web" aria-pressed="false">Web</button></div>
+<div class="grid3">
+<article class="card feat" data-cat="intern"><h3>Site Core / FDD Progress Dashboard</h3><p>A multi-module project monitoring system built in Joget DX. It covers Planning, Contracts, Project Development, Execution and Financial views, with an interactive org chart, S-curve tracking, budget and SST payment monitoring, and automated monthly committee reports.</p><ul class="tags"><li>Joget DX</li><li>Dashboards</li><li>Automation</li></ul></article>
+<article class="card" data-cat="intern"><h3>Fleet Track FDD</h3><p>Vehicle management that replaces manual logbooks, with staff ID login verification.</p><ul class="tags"><li>Joget DX</li></ul></article>
+<article class="card" data-cat="intern"><h3>FDD Smart Attendance</h3><p>QR code and digital signature attendance that generates the official FM-FDD-001 form as a PDF.</p><ul class="tags"><li>QR</li><li>PDF</li></ul></article>
+<article class="card" data-cat="web"><h3>Digital Business Card</h3><p>Prototype for sharing departmental staff contact details.</p><ul class="tags"><li>HTML</li><li>CSS</li></ul></article>
+<article class="card feat" data-cat="ai"><h3>BrainDetect (Final Year Project)</h3><p>Classifies brain tumours from MRI scans using a hybrid of DenseNet-201, Inception v1 and Squeeze-and-Excitation attention. It reached 91.00% classification accuracy.</p><ul class="tags"><li>Python</li><li>Deep learning</li><li>Medical imaging</li></ul></article>
+<article class="card" data-cat="ai"><h3>Retail Sales Intelligence</h3><p>Star schema, ETL, OLAP analysis and a BI dashboard.</p><ul class="tags"><li>Data mining</li><li>BI</li></ul></article>
+<article class="card" data-cat="ai"><h3>Smart Parking Allocation</h3><p>Compares BFS, DFS, Greedy Best-First and A* search.</p><ul class="tags"><li>AI</li></ul></article>
+<article class="card" data-cat="ai"><h3>Dengue Fever Diagnosis</h3><p>Predicate logic modelling with Bayesian probability.</p><ul class="tags"><li>AI</li></ul></article>
+<article class="card" data-cat="web"><h3>Enterprise Database Security</h3><p>Role-based access control, XML/XSD processing and data warehousing.</p><ul class="tags"><li>SQL</li><li>RBAC</li><li>XML</li></ul></article>
+</div></section></div>
+</main><footer id="foot"></footer><script src="js/main.js"></script></body></html>
